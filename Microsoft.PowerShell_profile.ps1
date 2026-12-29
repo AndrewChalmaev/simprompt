@@ -31,12 +31,12 @@ if ($([Environment]::OSVersion.Platform) -eq "Unix") {
 # Linux aliases
   New-Alias -Name control -Value systemsettings
   function        down      {shutdown now}
-  function        excel     {$Env:QT_QPA_PLATFORM="xcb" kstart -- libreoffice --calc --nologo}
+  function        excel     {$Env:QT_QPA_PLATFORM="xcb"; kstart -- libreoffice --calc --nologo}
   function        ping      {grc ping $args}
   function        tb        {nc termbin.com 9999 | xsel -b}
   function        up        {if (which dnf) {sudo dnf up --refresh -y}
                             else {sudo apt update -y && sudo apt upgrade -y && sudo apt autoremove -y}}
-  function        word      {$Env:QT_QPA_PLATFORM="xcb" kstart -- libreoffice --writer --nologo}
+  function        word      {$Env:QT_QPA_PLATFORM="xcb"; kstart -- libreoffice --writer --nologo}
   function        vb        {sudo chown andrew:andrew /dev/sd*
                             ls -l /dev/sd*
                             kstart VirtualBox $args 2>/dev/null}
