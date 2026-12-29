@@ -1,4 +1,4 @@
-# Simple coloured unix-like pwsh prompt v.0.986 (c)2026 andr.ch@gmail.com
+# Simple coloured unix-like pwsh prompt v.0.987 (c)2026 andr.ch@gmail.com
 #
 # PowerShell should be run with -NoLogo parameter
 # Linux: remove original link /bin/pwsh, create the script /bin/pwsh containing:
@@ -16,11 +16,11 @@
 #
 
 # Check if shell is interactive
-$non_interactive = '-command', '-c', '-encodedcommand', '-e', '-ec', '-file', '-f'
-if ([Environment]::GetCommandLineArgs() | Where-Object -FilterScript {$PSItem -in $non_interactive}) {
+#$non_interactive = '-command', '-c', '-encodedcommand', '-e', '-ec', '-file', '-f'
+#if ([Environment]::GetCommandLineArgs() | Where-Object -FilterScript {$PSItem -in $non_interactive}) {
 # commands for non-interactive use
-  exit
-}
+#  exit
+#}
 
 # 0. Aliases
 New-Alias -Name   ll -Value Get-ChildItem
@@ -31,10 +31,12 @@ if ($([Environment]::OSVersion.Platform) -eq "Unix") {
 # Linux aliases
   New-Alias -Name control -Value systemsettings
   function        down      {shutdown now}
+  function        excel     {$Env:QT_QPA_PLATFORM="xcb" kstart -- libreoffice --calc --nologo}
   function        ping      {grc ping $args}
   function        tb        {nc termbin.com 9999 | xsel -b}
   function        up        {if (which dnf) {sudo dnf up --refresh -y}
                             else {sudo apt update -y && sudo apt upgrade -y && sudo apt autoremove -y}}
+  function        word      {$Env:QT_QPA_PLATFORM="xcb" kstart -- libreoffice --writer --nologo}
   function        vb        {sudo chown andrew:andrew /dev/sd*
                             ls -l /dev/sd*
                             kstart VirtualBox $args 2>/dev/null}
@@ -45,9 +47,11 @@ if ($([Environment]::OSVersion.Platform) -eq "Unix") {
   Remove-Item Alias:ps
   New-Alias -Name df -Value Get-PSDrive
   function        down      {shutdown -s -t 0}
+  function        excel     {(New-Object -ComObject excel.application).Visible = $True}
   function        ps        {Get-Process -IncludeUserName}
   function        reboot    {shutdown -r -t 0}
   function        up        {sudo get-WindowsUpdate -AcceptAll -Install -IgnoreReboot}
+  function        word      {(New-Object -ComObject word.application).Visible = $True}
   New-Alias -Name xs -Value Set-Clipboard
 }
 
