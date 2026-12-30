@@ -1,4 +1,4 @@
-Simple coloured unix-like pwsh prompt v.0.983 (c)2026 andr.ch@gmail.com
+Simple coloured unix-like pwsh prompt v.0.987 (c)2026 andr.ch@gmail.com
 
 PowerShell should be run with -NoLogo parameter
 
@@ -19,8 +19,9 @@ c:\Program Files\PowerShell\7\pwsh.bat containing:
 
   @echo off
   
-  "c:\Program Files\PowerShell\7\pwsh.exe" -NoLogo %*
+  "c:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe" -NoLogo %*
 
+for older versions <=7.7.0 (not from the Microsoft Store) command is "c:\Program Files\PowerShell\7\pwsh.exe" -NoLogo %*
 and add the following registry parameter (REG_SZ):
 
   HKEY_LOCAL_MACHINE\SOFTWARE\OpenSSH\DefaultShell=c:\Program Files\PowerShell\7\pwsh.bat
