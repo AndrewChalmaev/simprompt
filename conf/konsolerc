@@ -1,0 +1,32 @@
+MenuBar=Disabled
+
+[Desktop Entry]
+DefaultProfile=Andrew.profile
+
+[FileDialogSize]
+2 screens: Height=540
+2 screens: Width=864
+4 screens: Height=540
+4 screens: Width=865
+
+[General]
+ConfigVersion=1
+
+[KonsoleWindow]
+AllowMenuAccelerators=true
+FocusFollowsMouse=true
+ShowWindowTitleOnTitleBar=true
+
+[MainWindow]
+ToolBarsMovable=Enabled
+
+[Notification Messages]
+CloseAllEmptyTabs=true
+CloseAllTabs=true
+CloseSingleTab=false
+
+[TabBar]
+NewTabButton=true
+
+[UiSettings]
+ColorScheme=
