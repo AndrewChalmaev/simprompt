@@ -1,0 +1,178 @@
+echo -e "# see `man dnf.conf` for defaults and possible options\n\n[main]\nfastestmirror=true\nmax_parallel_downloads=10\ndefaultyes=true\nkeepcache=true" | sudo tee /etc/dnf/dnf.conf 
+dnf up -y --refresh
+
+# Windows BTRFS driver
+https://github.com/maharmstone/btrfs
+
+sudo dnf install -y webkit2gtk4.1
+https://telegram.org/dl/desktop/linux -> /home/andrew/.local/bin
+
+curl -o /etc/yum.repos.d/throne.repo https://parhelia512.github.io/throne.repo
+sudo dnf install -y throne --refresh
+
+https://download.opensuse.org/repositories/shells:/fish/Fedora_43/shells:fish.repo
+echo -e "[shells_fish]\nname=The friendly interactive shell (Fedora_43)\ntype=rpm-md\nbaseurl=https://download.opensuse.org/repositories/shells:/fish/Fedora_43/\ngpgcheck=1\ngpgkey=https://download.opensuse.org/repositories/shells:/fish/Fedora_43/repodata/repomd.xml.key\nenabled=1" | sudo tee /etc/yum.repos.d/shells:fish.repo
+sudo dnf install -y fish inxi glmark2 xs grc fastfetch onefetch --refresh
+  echo "deb http://download.opensuse.org/repositories/shells:/fish/Debian_13/ /" | sudo tee /etc/apt/sources.list.d/fish.list
+  curl -fsSL https://download.opensuse.org/repositories/shells:fish/Debian_13/Release.key | gpg --dearmor | sudo tee /etc/apt/trusted.gpg.d/shells_fish.gpg > /dev/null
+
+NVIDIA-Linux-x86_64-xxx.xxx.xx.run
+sudo dnf install libglvnd-devel akmod-nvidia
+1. text: add to grub menu "linux" string
+systemd.unit=multi-user.target
+2. sudo dnf install gcc kernel-devel
+3. /ins/NVIDIA-Linux-x86_64-xxx.xxx.xx.run
+4. echo 'options nvidia-drm modeset=1' > /etc/modprobe.d/nvidia.conf 
+5. sudo dracut --force --no-hostonly
+
+sudo dnf install krusader kdiff3 kompare krename kate unrar okteta
+~/.config/krusaderrc
+~/.local/share/krusader/
+
+~/.config/fish
+~/.config/konsolerc
+~/.local/share/konsole
+
+sudo dnf install vim-default-editor --allowerasing
+~/.vimrc
+colorscheme murphy
+syntax on
+au BufRead,BufNewFile * startinsert
+
+curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin
+~/.config/kitty/kitty.conf
+ln -sf ~/.local/kitty.app/bin/kitty ~/.local/kitty.app/bin/kitten ~/.local/bin/
+cp ~/.local/kitty.app/share/applications/kitty.desktop ~/.local/share/applications/
+cp ~/.local/kitty.app/share/applications/kitty-open.desktop ~/.local/share/applications/
+sed -i "s|Icon=kitty|Icon=$(readlink -f ~)/.local/kitty.app/share/icons/hicolor/256x256/apps/kitty.png|g" ~/.local/share/applications/kitty*.desktop
+sed -i "s|Exec=kitty|Exec=$(readlink -f ~)/.local/kitty.app/bin/kitty|g" ~/.local/share/applications/kitty*.desktop
+echo 'kitty.desktop' > ~/.config/xdg-terminals.list
+# Windows Terminal settings
+# c:\Users\andrc\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json
+
+microsoft-edge.repo
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+sudo dnf config-manager addrepo --from-repofile=https://packages.microsoft.com/yumrepos/edge/config.repo --save-filename=microsoft-edge.repo
+microsoft-prod.repo
+/etc/pki/rpm-gpg/RPM-GPG-KEY-Microsoft
+sudo dnf install microsoft-edge-stable powershell
+~/.config/microsoft-edge/Default/HubApps
+vscode.repo
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc && echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
+sudo dnf install code
+  sudo install -d -m 0755 /etc/apt/keyrings
+  curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor | sudo tee /etc/apt/keyrings/microsoft.gpg > /dev/null
+  sudo chmod a+r /etc/apt/keyrings/microsoft.gpg
+  echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/edge stable main' | sudo tee /etc/apt/sources.list.d/microsoft-edge-stable.list > /dev/null
+  sudo apt update
+  sudo apt install microsoft-edge-stable
+
+dnf install cargo git
+git clone https://github.com/AndrewChalmaev/simprompt
+cargo install atuin
+# cargo install --git https://github.com/ltrzesniewski/atuin.git --branch powershell-pr
+atuin init fish --disable-up-arrow | source
+eval "$(atuin init bash --disable-up-arrow)"
+atuin init powershell --disable-up-arrow | Out-String | Invoke-Expression
+atuin init nu --disable-up-arrow | save ~/.local/share/atuin/init.nu
+source ~/.local/share/atuin/init.nu
+
+https://www.freedownloadmanager.org/
+https://chromewebstore.google.com/detail/free-download-manager/ahmpjcflkgiildlgicmcieglgoilbfdp?pli=1
+https://addons.mozilla.org/en-US/firefox/addon/free-download-manager-addon/
+https://github.com/meowcateatrat/elephant
+
+https://github.com/abraunegg/onedrive/
+sudo dnf install onedrive
+systemctl --user enable onedrive.service
+systemctl --user start onedrive.service
+
+yandex.repo
+sudo dnf install yandex-disk
+rpm -ivh --nodigest /var/cache/libdnf5/yandex-b505f87414b3500f/packages/yandex-disk-0.1.6.1080-1.fedora.x86_64.rpm
+yandex-disk setup
+
+https://www.smplayer.info/en/download-linux
+https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-43.noarch.rpm
+https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-43.noarch.rpm
+sudo dnf -y swap 'ffmpeg-free' 'ffmpeg' --allowerasing
+sudo dnf install vlc vlc-devel ffmpeg-devel vlc-plugin-fluidsynth fluid-soundfont-gm
+#debian libvlc-dev libvlccore-dev
+git clone https://github.com/nurupo/vlc-pause-click-plugin
+cd vlc-pause-click-plugin
+make
+sudo make install
+/usr/share/sounds/sf2/FluidR3_GM.sf2
+
+LibreOffice QT_QPA_PLATFORM=xcb
+
+https://github.com/rustdesk/rustdesk/releases
+echo -e "[anydesk]\nname=AnyDesk Fedora - stable\nbaseurl=http://rpm.anydesk.com/fedora/$basearch/\ngpgcheck=1\nrepo_gpgcheck=1\ngpgkey=https://keys.anydesk.com/repos/RPM-GPG-KEY" | sudo tee /etc/yum.repos.d/AnyDesk-Fedora.repo
+GDK_BACKEND=x11
+
+/etc/default/grub
+GRUB_TIMEOUT=0
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+
+sudo dnf install discord remmina
+~/.local/share/remmina
+
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak install flathub com.spotify.Client
+
+sudo dnf install torbrowser-launcher
+https://t.me/GetBridgesBot
+
+sudo dnf install wine
+https://www.aimp.ru/?do=download.file&id=3
+http://www.aimp.ru/?do=catalog&rec_id=629
+
+https://zoom.us/download?os=linux
+
+sudo rpm --import https://rpm.opera.com/rpmrepo.key
+echo -e "[opera]\nname=Opera packages\ntype=rpm-md\nbaseurl=https://rpm.opera.com/rpm\ngpgcheck=1\ngpgkey=https://rpm.opera.com/rpmrepo.key\nenabled=1" | sudo tee /etc/yum.repos.d/opera.repo
+sudo dnf install opera-stable
+
+/etc/ssh/ssh_config
+/etc/ssh/sshd_config
+/etc/ssh/ssh_host_ecdsa_key
+/etc/ssh/ssh_host_ed25519_key
+/etc/ssh/ssh_host_rsa_key
+
+systemctl enable --now cockpit.socket
+https://localhost:9090
+/etc/motd.d
+
+sudo dnf install qemu qemu-kvm libvirt virt-install virt-manager virt-viewer bridge-utils nmtui
+sudo systemctl enable libvirtd
+sudo systemctl start libvirtd
+sudo usermod -aG libvirt $USER
+grep -Ec '(vmx|svm)' /proc/cpuinfo
+/etc/NetworkManager/system-connections
+nmcli conn add type bridge ifname br0 con-name br0 stp no
+nmcli conn add type bridge-slave ifname eno1 master br0 con-name br0slave
+nmcli conn down 'Wired connection 1'
+nmcli conn up br0
+nmcli conn up br0slave
+https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/latest-virtio/virtio-win-guest-tools.exe
+nmcli conn down br0slave
+nmcli conn down br0
+nmcli conn del br0slave
+nmcli conn del br0
+sudo systemctl restart NetworkManager.service
+https://github.com/winfsp/winfsp/releases/
+reg add HKLM\Software\VirtIO-FS /v MountPoint /d L: /t REG_SZ
+
+https://www.virtualbox.org/wiki/Downloads
+https://download.virtualbox.org/virtualbox/7.2.4/VirtualBox-7.2-7.2.4_170995_fedora40-1.x86_64.rpm
+https://download.virtualbox.org/virtualbox/7.2.4/Oracle_VirtualBox_Extension_Pack-7.2.4.vbox-extpack
+/home/andrew/VirtualBox
+
+sudo dnf install hardinfo2
+sudo systemctl enable --now hardinfo2
+sudo usermod -aG hardinfo2 $USER
+
+https://github.com/Amm1rr/Fix-Google-Account-on-KDE
+curl -sSL https://raw.githubusercontent.com/Amm1rr/Fix-Google-Account-on-KDE/main/fix_kde_google_integration.sh | bash
+kquitapp6 kded6  # Restart KDE core services
+systemctl --user restart plasma-kglobalaccel  # Refresh desktop services
