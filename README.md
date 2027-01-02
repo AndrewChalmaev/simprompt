@@ -1,4 +1,4 @@
-Simple coloured unix-like pwsh prompt v.0.987 (c)2026 andr.ch@gmail.com
+Simple coloured unix-like pwsh prompt v.0.989 (c)2026 andr.ch@gmail.com
 
 PowerShell should be run with -NoLogo parameter
 
@@ -13,17 +13,18 @@ and make it executable:
 
   sudo chmod +x /bin/pwsh
   
-
-Windows: to use pwsh in the SSH session, create batch file
+Windows: to use pwsh in the SSH session, create the batch file
 c:\Program Files\PowerShell\7\pwsh.bat containing:
 
   @echo off
-  
+
+  for Powershell 7.7.1 / Microsoft Store:
   "c:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe" -NoLogo %*
 
-for versions <= 7.7.0 (not Microsoft Store) command is "c:\Program Files\PowerShell\7\pwsh.exe" -NoLogo %*
+  PowerShell < 7.7.1 / non Microsoft Store:
+  "c:\Program Files\PowerShell\7\pwsh.exe" -NoLogo %*
 
-add the following registry parameter (REG_SZ):
+and add the following registry parameter (REG_SZ):
 
   HKEY_LOCAL_MACHINE\SOFTWARE\OpenSSH\DefaultShell=c:\Program Files\PowerShell\7\pwsh.bat
 
