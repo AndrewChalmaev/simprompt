@@ -19,9 +19,11 @@ c:\Program Files\PowerShell\7\pwsh.bat containing:
   @echo off
 
   for Powershell 7.7.1 / Microsoft Store:
+  
   "c:\Program Files\WindowsApps\Microsoft.PowerShell_7.7.1.0_x64__8wekyb3d8bbwe\pwsh.exe" -NoLogo %*
 
   PowerShell < 7.7.1 / non Microsoft Store:
+  
   "c:\Program Files\PowerShell\7\pwsh.exe" -NoLogo %*
 
 and add the following registry parameter (REG_SZ):
