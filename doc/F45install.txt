@@ -9,6 +9,7 @@ echo 'kitty.desktop' > ~/.config/xdg-terminals.list
 
 # configs
 ~/.config/katerc
+~/.config/katerc.win
 ~/.config/kitty/kitty.conf
 ~/.config/konsolerc
 ~/.config/krusaderrc
@@ -16,5 +17,6 @@ echo 'kitty.desktop' > ~/.config/xdg-terminals.list
 # other
 ~/.local/share/konsole/Andrew.profile
 ~/.local/share/konsole/Andrew2.profile
-~/.local/share/konsole/GreenOnBlack.colorscheme
 ~/.local/share/konsole/PowerShell.profile
+~/.local/share/konsole/GreenOnBlack.colorscheme
+~/.local/share/konsole/GreenOnBlack2.colorscheme
