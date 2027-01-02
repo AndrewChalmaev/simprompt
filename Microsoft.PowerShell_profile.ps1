@@ -50,11 +50,11 @@ if ($([Environment]::OSVersion.Platform) -eq "Unix") {
   Remove-Item Alias:ps
   New-Alias -Name df -Value Get-PSDrive
   function        down      {shutdown -s -t 0}
-  function        excel     {(New-Object -ComObject excel.application).Visible = $True}
+  function        excel     {(New-Object -ComObject excel.application).Visible=$True}
   function        ps        {Get-Process -IncludeUserName}
   function        reboot    {shutdown -r -t 0}
   function        up        {sudo get-WindowsUpdate -AcceptAll -Install -IgnoreReboot}
-  function        word      {(New-Object -ComObject word.application).Visible = $True}
+  function        word      {(New-Object -ComObject word.application).Visible=$True}
   New-Alias -Name xs -Value Set-Clipboard
 }
 
