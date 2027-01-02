@@ -15,5 +15,6 @@ echo 'kitty.desktop' > ~/.config/xdg-terminals.list
 
 # other
 ~/.local/share/konsole/Andrew.profile
+~/.local/share/konsole/Andrew2.profile
 ~/.local/share/konsole/GreenOnBlack.colorscheme
 ~/.local/share/konsole/PowerShell.profile
